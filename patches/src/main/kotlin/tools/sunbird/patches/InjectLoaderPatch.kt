@@ -1,9 +1,11 @@
 package tools.sunbird.patches
 
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
+import org.w3c.dom.Element
 
 /** Discord's native host library, which the loader replaces `liblog.so` in. */
 private const val HOST_LIBRARY = "liblibdiscord_wasm_host.so"
@@ -38,16 +40,26 @@ val injectLoaderPatch = patch(
         for (abi in abis) {
             val loaderResource = LOADER_RESOURCE[abi]
                 ?: throw PatchException("No Sunbird loader bundled for $abi.")
-            val loader = javaClass.getResourceAsStream(loaderResource)?.readBytes()
+            // An anonymous class resolves the patch bundle's own class loader, which
+            // carries the loader resources. The execute receiver's class loader does not.
+            val loader = object {}.javaClass.getResourceAsStream(loaderResource)?.readBytes()
                 ?: throw PatchException("Missing loader resource $loaderResource.")
 
-            val host = resourceFile("lib/$abi/$HOST_LIBRARY", copy = false)
+            // Default copy = true. copy = false never extracts a native library, so a read returns nothing.
+            val host = resourceFile("lib/$abi/$HOST_LIBRARY")
             val bytes = host.readBytes()
             renameHostDependency(bytes)
             host.writeBytes(bytes)
 
             resourceFile("lib/$abi/$INJECTED", copy = false).writeBytes(loader)
             resourceFile("lib/$abi/$PLUGIN_BUNDLE", copy = false).writeBytes("{}".toByteArray())
+        }
+
+        // The patcher has no way to add a native library uncompressed, and this build maps libraries
+        // from the APK, which needs them uncompressed. Extracting on install sidesteps both.
+        document("AndroidManifest.xml").use { manifest ->
+            val application = manifest.getElementsByTagName("application").item(0) as Element
+            application.setAttribute("android:extractNativeLibs", "true")
         }
 
         val aliases = resourceFile(ICON_ALIASES_PATH, copy = false)
