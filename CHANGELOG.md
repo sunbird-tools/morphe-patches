@@ -1,3 +1,9 @@
+## [0.1.1](https://github.com/sunbird-tools/morphe-patches/compare/v0.1.0...v0.1.1) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* accept any Discord version and publish the patch bundle ([1f694d4](https://github.com/sunbird-tools/morphe-patches/commit/1f694d4248a3f38d5800c4caad4e92067413dbd5))
+
 ## [0.1.0](https://github.com/sunbird-tools/morphe-patches/compare/v0.0.0...v0.1.0) (2026-12-06)
 
 ### ✨ New Features

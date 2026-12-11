@@ -1,12 +1,10 @@
 # Patches
 
-> Generated from `patches-list.json` — **v0.1.0** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v0.1.1** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Discord (com.discord)
-
-**Supported versions:** `356.7`
 
 | Patch | Details |
 |---|---|
