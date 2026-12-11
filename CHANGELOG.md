@@ -1,3 +1,9 @@
+## [0.1.2](https://github.com/sunbird-tools/morphe-patches/compare/v0.1.1...v0.1.2) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* patch libapp.so on newer builds and skip ABIs without a loader ([54ab9e8](https://github.com/sunbird-tools/morphe-patches/commit/54ab9e86d99b6bcb70c11c6ff6223e08fb01de49))
+
 ## [0.1.1](https://github.com/sunbird-tools/morphe-patches/compare/v0.1.0...v0.1.1) (2026-12-11)
 
 ### 🐛 Bug Fixes
