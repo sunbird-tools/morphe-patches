@@ -13,7 +13,8 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x5865F2,
         targets = listOf(
-            AppTarget(version = "356.7"),
+            // The loader reads Discord's host tables at runtime, so it is not tied to one build.
+            AppTarget(version = null),
         ),
     )
 }
