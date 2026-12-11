@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-11T17:17:03",
-  "description": "## [0.1.1](https://github.com/sunbird-tools/morphe-patches/compare/v0.1.0...v0.1.1) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* accept any Discord version and publish the patch bundle ([1f694d4](https://github.com/sunbird-tools/morphe-patches/commit/1f694d4248a3f38d5800c4caad4e92067413dbd5))",
-  "download_url": "https://github.com/sunbird-tools/morphe-patches/releases/download/v0.1.1/patches-0.1.1.mpp",
+  "created_at": "2026-12-11T17:27:23",
+  "description": "## [0.1.2](https://github.com/sunbird-tools/morphe-patches/compare/v0.1.1...v0.1.2) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* patch libapp.so on newer builds and skip ABIs without a loader ([54ab9e8](https://github.com/sunbird-tools/morphe-patches/commit/54ab9e86d99b6bcb70c11c6ff6223e08fb01de49))",
+  "download_url": "https://github.com/sunbird-tools/morphe-patches/releases/download/v0.1.2/patches-0.1.2.mpp",
   "signature_download_url": "",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "public_key": "O5jenkPPEogFz8vsQIjy77oTcNbem5jymeq5JXHU/68="
 }
