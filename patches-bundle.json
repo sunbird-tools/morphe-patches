@@ -1,7 +1,8 @@
 {
-  "created_at": "",
-  "description": "",
-  "download_url": "",
+  "created_at": "2026-12-11T17:17:03",
+  "description": "## [0.1.1](https://github.com/sunbird-tools/morphe-patches/compare/v0.1.0...v0.1.1) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* accept any Discord version and publish the patch bundle ([1f694d4](https://github.com/sunbird-tools/morphe-patches/commit/1f694d4248a3f38d5800c4caad4e92067413dbd5))",
+  "download_url": "https://github.com/sunbird-tools/morphe-patches/releases/download/v0.1.1/patches-0.1.1.mpp",
   "signature_download_url": "",
-  "version": ""
+  "version": "0.1.1",
+  "public_key": "O5jenkPPEogFz8vsQIjy77oTcNbem5jymeq5JXHU/68="
 }
