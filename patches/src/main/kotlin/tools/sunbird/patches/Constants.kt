@@ -13,8 +13,9 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x5865F2,
         targets = listOf(
-            // The loader reads Discord's host tables at runtime, so it is not tied to one build.
-            AppTarget(version = null),
+            // Stable boots the React Native client, so only alphas run Phoenix. Sunbird's locators
+            // trail new alphas by a few days, so this tracks Sunbird's Android pin in web/discord.json.
+            AppTarget(version = "359.1 - Alpha"),
         ),
     )
 }

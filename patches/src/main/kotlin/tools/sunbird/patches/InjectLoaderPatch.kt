@@ -22,6 +22,18 @@ private val LOADER_RESOURCE = mapOf(
     "armeabi-v7a" to "/loader/libphoenix-armv7.so",
 )
 
+/**
+ * ShadowHook's linker init opens this companion to read the linker's symbol offsets, so it must sit
+ * beside the loader or the access gate and every inline hook fail to install.
+ */
+private const val PROBE = "libshadowhook_nothing.so"
+
+/** The probe built for each ABI, under the patch's resources. */
+private val PROBE_RESOURCE = mapOf(
+    "arm64-v8a" to "/loader/libshadowhook_nothing-arm64.so",
+    "armeabi-v7a" to "/loader/libshadowhook_nothing-armv7.so",
+)
+
 @Suppress("unused")
 val injectLoaderPatch = patch(
     name = "Sunbird",
@@ -29,6 +41,7 @@ val injectLoaderPatch = patch(
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_DISCORD)
+    dependsOn(launcherPatch)
 
     execute {
         val entries = listApkEntries("lib/")
@@ -52,6 +65,10 @@ val injectLoaderPatch = patch(
             val loader = object {}.javaClass.getResourceAsStream(loaderResource)?.readBytes()
                 ?: throw PatchException("Missing loader resource $loaderResource.")
 
+            val probeResource = PROBE_RESOURCE.getValue(abi)
+            val probe = object {}.javaClass.getResourceAsStream(probeResource)?.readBytes()
+                ?: throw PatchException("Missing probe resource $probeResource.")
+
             // Default copy = true. copy = false never extracts a native library, so a read returns nothing.
             val library = resourceFile("lib/$abi/$host")
             val bytes = library.readBytes()
@@ -59,6 +76,7 @@ val injectLoaderPatch = patch(
             library.writeBytes(bytes)
 
             resourceFile("lib/$abi/$INJECTED", copy = false).writeBytes(loader)
+            resourceFile("lib/$abi/$PROBE", copy = false).writeBytes(probe)
             resourceFile("lib/$abi/$PLUGIN_BUNDLE", copy = false).writeBytes("{}".toByteArray())
         }
 
