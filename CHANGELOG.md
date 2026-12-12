@@ -1,3 +1,9 @@
+## [0.1.3](https://github.com/sunbird-tools/morphe-patches/compare/v0.1.2...v0.1.3) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* start Phoenix and open its access gate on Morphe installs ([2cec462](https://github.com/sunbird-tools/morphe-patches/commit/2cec462f8848d3cf4591fe21c3af0fc8f5f3263d))
+
 ## [0.1.2](https://github.com/sunbird-tools/morphe-patches/compare/v0.1.1...v0.1.2) (2026-12-11)
 
 ### 🐛 Bug Fixes
